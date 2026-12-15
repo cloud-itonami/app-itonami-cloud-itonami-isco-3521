@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-352-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco3521",
+  "ontologySha256": "3422890b60490c84a6712539a4e5b5604c1f0e1534fab23006280dc4d2989d1f",
+  "ontologyMetadataSha256": "c2b982fea0bafa4bcdc61eec5b9699b6b64ad63813d0e02fa8c703648ff21e2b",
+  "sdkTreeSha256": "1b3cdea25228cd06e5f5b70576ea8a2f5a10b77d9a3303934985ebb5c48d498c",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ae8db6d1b267d14770a26de9685156f029d2b7f527fb462fad9f65d1a05196c6"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "3ad6d8f24bd6275063f5b8c63fa7ca5a819bc52f9675d9e483227c172694de79"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "a14ddcb5ab95fa164ae03026d9bef6ee1e80eefe4884a1284c3aed6dea01900b"
+    },
+    {
+      "path": "sdk/ontology/actions/activateSyndicationSubscription.ts",
+      "sha256": "da725183811eea174271c4214a2377488c098d29afe078ff803b57a85a92ed4d"
+    },
+    {
+      "path": "sdk/ontology/actions/flagComplianceViolation.ts",
+      "sha256": "81420f940ca287e602390b5345980870a451ddc52f134c90074d8faac650be25"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestMirrorRecord.ts",
+      "sha256": "b47f8bc854f19ca929c244f91e7fcbb14c953b00fe029cd2410f703be0c2015a"
+    },
+    {
+      "path": "sdk/ontology/actions/renderBroadcastEpisode.ts",
+      "sha256": "a7b0dc7930af76ed28538b3e82802df3c920991111f43201a96df9c272ac88c5"
+    },
+    {
+      "path": "sdk/ontology/actions/updateGovernanceProfile.ts",
+      "sha256": "eab9be90721b3e03e419f39116c8a9874fb8d8f6413c5d94369303ccb7b89b4f"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "3aaa03e06fbd36aed3b609c404252f70dbb7ad76ed3d3f1c085bf118918c5be5"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "97542db30e1b1db86141eca53353540c7b2a881a6082aae726fab7e01826d289"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "0660ddd966fe2bf79610665b6a9d64c7c7a4579416c00b88ce08959eee164222"
+    },
+    {
+      "path": "sdk/ontology/objects/BroadcastProduction.ts",
+      "sha256": "da82ae05b737d13688d567b77f4bf470e6b9d299d1668ecfbcbfd7bd723bb712"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceProfile.ts",
+      "sha256": "46ded07f968e033146198db20be97005b17b6519bd4bd9f499e320ccc6a37e6a"
+    },
+    {
+      "path": "sdk/ontology/objects/MediaPipelineStage.ts",
+      "sha256": "c811369cd6e301d21b1d74b6d7fa660f2cd9620c07b684ffc9ed1de1d0293e1e"
+    },
+    {
+      "path": "sdk/ontology/objects/SyndicationSubscription.ts",
+      "sha256": "32241c554a014a8d8e5f0c37e0f774fef7d97d45a04e9bc5d3b89f8fefe782ef"
+    },
+    {
+      "path": "sdk/ontology/objects/UpstreamMirrorRecord.ts",
+      "sha256": "0c48b4fa86ab3b62df389a71e9f52e45e68c078deb8cbe03c10c8b943bf8eafd"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
