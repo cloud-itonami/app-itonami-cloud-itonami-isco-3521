@@ -1,7 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
   defineLink,
   defineObject,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -29,292 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-// Governance shell: west-manifest gov/DomainGovernedArtifact from ./governance-core.mts (codex:awai-network-oac-wave4),
-// instead of a per-repository copy.
-import {
-  domainGovernedArtifact,
-  governedInterfaceMapping,
-  sptEgressPermitted,
-  sptExecutionMode,
-  sptGovernanceStatus,
-  sptValidationDigest,
-} from "./governance-core.mts";
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
+  apiName: "validationDigest",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptExecutionMode = importSharedPropertyType({
+  apiName: "executionMode",
+  packageName: "gov",
+  typeHint: "string",
+});
+export const sptEgressPermitted = importSharedPropertyType({
+  apiName: "egressPermitted",
+  packageName: "gov",
+  typeHint: "boolean",
+});
+export const sptGovernanceStatus = importSharedPropertyType({
+  apiName: "governanceStatus",
+  packageName: "gov",
+  typeHint: "string",
+});
 
-export { domainGovernedArtifact, sptEgressPermitted, sptExecutionMode, sptGovernanceStatus, sptValidationDigest };
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
+  },
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-const interfaceMapping = governedInterfaceMapping;
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
 
-export const objBroadcastProduction = defineObject({
-  apiName: "BroadcastProduction",
-  displayName: "Broadcast Production",
-  pluralDisplayName: "Broadcast Productions",
-  description: "A commercial derivative media product (video news-digest, podcast, or syndication feed) produced downstream of upstream news-mirror output.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+const interfaceMapping = [
+  {
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
+    propertyMapping: [
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
+    ],
+  },
+];
+
+export const objIsco3521SchemeEntry = defineObject({
+  apiName: "Isco3521SchemeEntry",
+  displayName: "ISCO-3521 Scheme Entry",
+  pluralDisplayName: "ISCO-3521 Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISCO-3521).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    productionTitle: str(),
-    format: str(),
-    durationSeconds: int(),
-    syndicationTier: str(),
-    isPublished: bool(),
-    publishedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objUpstreamMirrorRecord = defineObject({
-  apiName: "UpstreamMirrorRecord",
-  displayName: "Upstream Mirror Record",
-  pluralDisplayName: "Upstream Mirror Records",
-  description: "A charter-bounded record from the upstream news-mirror actor containing headline, canonical link, and bounded fair-use excerpt only.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objIsco3521ConceptNode = defineObject({
+  apiName: "Isco3521ConceptNode",
+  displayName: "ISCO-3521 Concept Node",
+  pluralDisplayName: "ISCO-3521 Concept Nodes",
+  description: "Deterministic classification node implementing oac.ShokugyoGyoseiBunrui.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    headline: str(),
-    canonicalLink: str(),
-    fairUseExcerpt: str(),
-    sourceOutlet: str(),
-    mirroredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objSyndicationSubscription = defineObject({
-  apiName: "SyndicationSubscription",
-  displayName: "Syndication Subscription",
-  pluralDisplayName: "Syndication Subscriptions",
-  description: "A commercial subscription agreement for downstream businesses consuming the world-news-ticker syndication API.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objIsco3521CrosswalkEdge = defineObject({
+  apiName: "Isco3521CrosswalkEdge",
+  displayName: "ISCO-3521 Crosswalk Edge",
+  pluralDisplayName: "ISCO-3521 Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting ISCO-3521 concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    subscriberOrg: str(),
-    apiQuotaPerDay: int(),
-    monthlyFee: dbl(),
-    isActive: bool(),
-    renewedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objMediaPipelineStage = defineObject({
-  apiName: "MediaPipelineStage",
-  displayName: "Media Pipeline Stage",
-  pluralDisplayName: "Media Pipeline Stages",
-  description: "A discrete processing stage in the broadcast production pipeline (ingestion, scripting, rendering, QA, distribution).",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
+export const objIsco3521Receipt = defineObject({
+  apiName: "Isco3521Receipt",
+  displayName: "ISCO-3521 Yataverse Receipt",
+  pluralDisplayName: "ISCO-3521 Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for ISCO-3521.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    entityId: str(),
-    stageName: str(),
-    sequenceOrder: int(),
-    automationLevel: str(),
-    isBlocking: bool(),
-    lastRunAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
+    verifiedAt: ts(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objAuditLedgerEntry = defineObject({
-  apiName: "AuditLedgerEntry",
-  displayName: "Audit Ledger Entry",
-  pluralDisplayName: "Audit Ledger Entrys",
-  description: "An append-only audit record documenting provenance, fair-use compliance, and governance decisions for a production artifact.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    actionType: str(),
-    actorIdentity: str(),
-    complianceStatus: str(),
-    ledgerHash: str(),
-    recordedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objGovernanceProfile = defineObject({
-  apiName: "GovernanceProfile",
-  displayName: "Governance Profile",
-  pluralDisplayName: "Governance Profiles",
-  description: "A configuration profile governing the broadcast governor's policy decisions on fair-use bounds, syndication rules, and social-impact targets.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    profileName: str(),
-    fairUseMaxChars: int(),
-    socialImpactTargets: str(),
-    enforcementEnabled: bool(),
-    lastModifiedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkProducedFromMirrorRecord = defineLink({
-  apiName: "producedFromMirrorRecord",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objBroadcastProduction,
+    object: objIsco3521SchemeEntry,
     metadata: {
-      apiName: "sourceRecords",
-      displayName: "sourceRecords",
-      pluralDisplayName: "sourceRecords",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objUpstreamMirrorRecord,
+    object: objIsco3521ConceptNode,
     metadata: {
-      apiName: "derivedProductions",
-      displayName: "derivedProductions",
-      pluralDisplayName: "derivedProductions",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkSubscribedToSyndication = defineLink({
-  apiName: "subscribedToSyndication",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objSyndicationSubscription,
+    object: objIsco3521ConceptNode,
     metadata: {
-      apiName: "coveredProductions",
-      displayName: "coveredProductions",
-      pluralDisplayName: "coveredProductions",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objBroadcastProduction,
+    object: objIsco3521CrosswalkEdge,
     metadata: {
-      apiName: "subscribingAgreement",
-      displayName: "subscribingAgreement",
-      pluralDisplayName: "subscribingAgreement",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkExecutedInPipeline = defineLink({
-  apiName: "executedInPipeline",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objBroadcastProduction,
+    object: objIsco3521SchemeEntry,
     metadata: {
-      apiName: "pipelineStages",
-      displayName: "pipelineStages",
-      pluralDisplayName: "pipelineStages",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objMediaPipelineStage,
+    object: objIsco3521Receipt,
     metadata: {
-      apiName: "producedByStage",
-      displayName: "producedByStage",
-      pluralDisplayName: "producedByStage",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkAuditedByLedger = defineLink({
-  apiName: "auditedByLedger",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "isco3521ToRepositoryAnchor",
   one: {
-    object: objBroadcastProduction,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "auditEntries",
-      displayName: "auditEntries",
-      pluralDisplayName: "auditEntries",
+      apiName: "isco3521GovernedRecords",
+      displayName: "isco3521GovernedRecords",
+      pluralDisplayName: "isco3521GovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAuditLedgerEntry,
+    object: objIsco3521SchemeEntry,
     metadata: {
-      apiName: "auditedProduction",
-      displayName: "auditedProduction",
-      pluralDisplayName: "auditedProduction",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkGovernedByProfile = defineLink({
-  apiName: "governedByProfile",
+export const linkToCanonicalParent = defineLink({
+  apiName: "isco3521ToCanonicalParent",
   one: {
-    object: objMediaPipelineStage,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "governanceProfiles",
-      displayName: "governanceProfiles",
-      pluralDisplayName: "governanceProfiles",
+      apiName: "isco3521SchemeItems",
+      displayName: "isco3521SchemeItems",
+      pluralDisplayName: "isco3521SchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objGovernanceProfile,
+    object: objIsco3521SchemeEntry,
     metadata: {
-      apiName: "governedStages",
-      displayName: "governedStages",
-      pluralDisplayName: "governedStages",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionIngestMirrorRecord = defineCreateObjectAction({
-  objectType: objUpstreamMirrorRecord,
-  apiName: "ingest-mirror-record",
-  displayName: "Ingest Mirror Record",
-  description: "Append a new charter-bounded record from the upstream news-mirror Datom log into the local store.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objIsco3521SchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm ISCO-3521 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    headline: reqStr(),
-    canonicalLink: reqStr(),
-    fairUseExcerpt: reqStr(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -323,17 +363,17 @@ export const actionIngestMirrorRecord = defineCreateObjectAction({
   },
 });
 
-export const actionRenderBroadcastEpisode = defineCreateObjectAction({
-  objectType: objBroadcastProduction,
-  apiName: "render-broadcast-episode",
-  displayName: "Render Broadcast Episode",
-  description: "Trigger the rendering pipeline to produce a video or audio episode from ingested mirror records.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objIsco3521ConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a ISCO-3521 concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    productionTitle: reqStr(),
-    format: reqStr(),
-    durationSeconds: reqInt(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -342,55 +382,17 @@ export const actionRenderBroadcastEpisode = defineCreateObjectAction({
   },
 });
 
-export const actionActivateSyndicationSubscription = defineCreateObjectAction({
-  objectType: objSyndicationSubscription,
-  apiName: "activate-syndication-subscription",
-  displayName: "Activate Syndication Subscription",
-  description: "Activate or renew a commercial subscription for a downstream business consuming the syndication API.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objIsco3521CrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from ISCO-3521.",
   status: "active",
   parameterConfiguration: {
-    entityId: reqStr(),
-    subscriberOrg: reqStr(),
-    apiQuotaPerDay: reqInt(),
-    monthlyFee: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionFlagComplianceViolation = defineCreateObjectAction({
-  objectType: objAuditLedgerEntry,
-  apiName: "flag-compliance-violation",
-  displayName: "Flag Compliance Violation",
-  description: "Record a fair-use compliance flag against an audit ledger entry for governance review.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    actionType: reqStr(),
-    actorIdentity: reqStr(),
-    complianceStatus: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionUpdateGovernanceProfile = defineCreateObjectAction({
-  objectType: objGovernanceProfile,
-  apiName: "update-governance-profile",
-  displayName: "Update Governance Profile",
-  description: "Modify fair-use bounds, social-impact targets, or enforcement settings on a governance profile.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    profileName: reqStr(),
-    fairUseMaxChars: reqInt(),
-    socialImpactTargets: reqStr(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BroadcastProduction } from './BroadcastProduction.js';
-import type { GovernanceProfile } from './GovernanceProfile.js';
+import type { Isco3521SchemeEntry } from './Isco3521SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MediaPipelineStage {
+export namespace Isco3521Receipt {
   export type PropertyKeys =
-    | 'automationLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isBlocking'
-    | 'lastRunAt'
-    | 'sequenceOrder'
-    | 'stageName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governanceProfiles: GovernanceProfile.ObjectSet;
-    readonly producedByStage: $SingleLinkAccessor<BroadcastProduction>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3521SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AutomationLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly automationLevel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace MediaPipelineStage {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace MediaPipelineStage {
     /**
      *   property status: active
      *
-     *   display name: 'IsBlocking'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isBlocking: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastRunAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastRunAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SequenceOrder'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sequenceOrder: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StageName'
+     *   display name: 'RootCid'
      */
-    readonly stageName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace MediaPipelineStage {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MediaPipelineStage, MediaPipelineStage.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3521Receipt, Isco3521Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MediaPipelineStage.Props = keyof MediaPipelineStage.Props,
-  > = $Osdk.Instance<MediaPipelineStage, OPTIONS, K>;
+    K extends keyof Isco3521Receipt.Props = keyof Isco3521Receipt.Props,
+  > = $Osdk.Instance<Isco3521Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MediaPipelineStage.Props = keyof MediaPipelineStage.Props,
+    K extends keyof Isco3521Receipt.Props = keyof Isco3521Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MediaPipelineStage extends $ObjectTypeDefinition {
+export interface Isco3521Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MediaPipelineStage';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3521Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MediaPipelineStage.ObjectSet;
-    props: MediaPipelineStage.Props;
-    linksType: MediaPipelineStage.Links;
-    strictProps: MediaPipelineStage.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MediaPipelineStage';
-    description: 'A discrete processing stage in the broadcast production pipeline (ingestion, scripting, rendering, QA, distribution).';
-    displayName: 'Media Pipeline Stage';
+    objectSet: Isco3521Receipt.ObjectSet;
+    props: Isco3521Receipt.Props;
+    linksType: Isco3521Receipt.Links;
+    strictProps: Isco3521Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3521Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3521.';
+    displayName: 'ISCO-3521 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface MediaPipelineStage extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governanceProfiles: $ObjectMetadata.Link<GovernanceProfile, true>;
-      producedByStage: $ObjectMetadata.Link<BroadcastProduction, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco3521SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AutomationLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      automationLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface MediaPipelineStage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface MediaPipelineStage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsBlocking'
+       *   display name: 'OntologyVerificationState'
        */
-      isBlocking: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastRunAt'
+       *   display name: 'ReceiptId'
        */
-      lastRunAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SequenceOrder'
+       *   display name: 'RepositoryAnchorId'
        */
-      sequenceOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StageName'
+       *   display name: 'RootCid'
        */
-      stageName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface MediaPipelineStage extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MediaPipelineStage';
+    rid: 'ri.Isco3521Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MediaPipelineStage = {
+export const Isco3521Receipt = {
   type: 'object',
-  apiName: 'MediaPipelineStage',
+  apiName: 'Isco3521Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MediaPipelineStage',
+    rid: 'ri.Isco3521Receipt',
   },
-} satisfies MediaPipelineStage & { internalDoNotUseMetadata: { rid: string } } as MediaPipelineStage;
+} satisfies Isco3521Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3521Receipt;
