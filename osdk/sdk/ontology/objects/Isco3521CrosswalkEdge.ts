@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BroadcastProduction } from './BroadcastProduction.js';
+import type { Isco3521ConceptNode } from './Isco3521ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SyndicationSubscription {
+export namespace Isco3521CrosswalkEdge {
   export type PropertyKeys =
-    | 'apiQuotaPerDay'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'monthlyFee'
-    | 'renewedAt'
-    | 'subscriberOrg'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coveredProductions: BroadcastProduction.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3521ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApiQuotaPerDay'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly apiQuotaPerDay: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,15 +58,15 @@ export namespace SyndicationSubscription {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace SyndicationSubscription {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MonthlyFee'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly monthlyFee: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RenewedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly renewedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubscriberOrg'
+     *   display name: 'TargetConceptCode'
      */
-    readonly subscriberOrg: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace SyndicationSubscription {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SyndicationSubscription, SyndicationSubscription.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3521CrosswalkEdge, Isco3521CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SyndicationSubscription.Props = keyof SyndicationSubscription.Props,
-  > = $Osdk.Instance<SyndicationSubscription, OPTIONS, K>;
+    K extends keyof Isco3521CrosswalkEdge.Props = keyof Isco3521CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3521CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SyndicationSubscription.Props = keyof SyndicationSubscription.Props,
+    K extends keyof Isco3521CrosswalkEdge.Props = keyof Isco3521CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SyndicationSubscription extends $ObjectTypeDefinition {
+export interface Isco3521CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SyndicationSubscription';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco3521CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SyndicationSubscription.ObjectSet;
-    props: SyndicationSubscription.Props;
-    linksType: SyndicationSubscription.Links;
-    strictProps: SyndicationSubscription.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SyndicationSubscription';
-    description: 'A commercial subscription agreement for downstream businesses consuming the world-news-ticker syndication API.';
-    displayName: 'Syndication Subscription';
+    objectSet: Isco3521CrosswalkEdge.ObjectSet;
+    props: Isco3521CrosswalkEdge.Props;
+    linksType: Isco3521CrosswalkEdge.Links;
+    strictProps: Isco3521CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3521CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3521 concepts to external registries.';
+    displayName: 'ISCO-3521 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,30 @@ export interface SyndicationSubscription extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredProductions: $ObjectMetadata.Link<BroadcastProduction, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco3521ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApiQuotaPerDay'
+       *   display name: 'CanonicalTargetId'
        */
-      apiQuotaPerDay: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,15 +193,15 @@ export interface SyndicationSubscription extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface SyndicationSubscription extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MonthlyFee'
+       *   display name: 'OntologyVerificationState'
        */
-      monthlyFee: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RenewedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      renewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubscriberOrg'
+       *   display name: 'TargetConceptCode'
        */
-      subscriberOrg: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface SyndicationSubscription extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SyndicationSubscription';
+    rid: 'ri.Isco3521CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SyndicationSubscription = {
+export const Isco3521CrosswalkEdge = {
   type: 'object',
-  apiName: 'SyndicationSubscription',
+  apiName: 'Isco3521CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SyndicationSubscription',
+    rid: 'ri.Isco3521CrosswalkEdge',
   },
-} satisfies SyndicationSubscription & { internalDoNotUseMetadata: { rid: string } } as SyndicationSubscription;
+} satisfies Isco3521CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3521CrosswalkEdge;

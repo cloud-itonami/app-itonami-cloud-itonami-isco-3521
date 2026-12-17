@@ -1,22 +1,16 @@
-export {
-  activateSyndicationSubscription,
-  flagComplianceViolation,
-  ingestMirrorRecord,
-  renderBroadcastEpisode,
-  updateGovernanceProfile,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  BroadcastProduction,
-  GovernanceProfile,
-  MediaPipelineStage,
-  SyndicationSubscription,
-  UpstreamMirrorRecord,
+  RepositoryAnchor,
+  Isco3521ConceptNode,
+  Isco3521CrosswalkEdge,
+  Isco3521Receipt,
+  Isco3521SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
